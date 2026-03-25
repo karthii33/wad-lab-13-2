@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html ng-app="app">
+<head>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+
+<body ng-controller="ctrl">
+
+<input type="text" ng-model="name" placeholder="Enter name">
+<p>Hello {{name}}</p>
+
+<form name="f">
+    <input type="email" ng-model="email" name="e" required>
+    <p ng-show="f.e.$touched && f.e.$invalid">
+        Invalid Email
+    </p>
+    <p ng-show="f.e.$touched && f.e.$valid">
+        Valid Email
+    </p>
+    <button ng-disabled="f.$invalid">Submit</button>
+</form>
+
+<script>
+var app = angular.module("app", []);
+app.controller("ctrl", function($scope){});
+</script>
+</body>
+</html>
